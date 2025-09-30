@@ -1,0 +1,42 @@
+we were taught how to set up a budget on the AWS console. 
+1) you type in the search bar Billing and cost management
+2) then click budget then set monthly budget to $20
+
+
+We set up a EC2 with a new kind of security group. 
+
+
+in this lab we created a EC2 instances with a security group with 2 inbound rules- (http and SSH), we learned how to use instance connect to connect to the EC2 instance. afterwards we learned to create a template from the already created instance. we then were able to launch instance from the template that was created. ( with the template version from the instance we are able to create modifications to the script as needed in the user data file under advance details)
+
+
+steps:
+- sign into AWS and go to EC2
+- go to security group and then select Create security group
+- name the security group, then add 2 inbound rules the 1st : type= http and source= IVP4 the 2nd: type = SSH and source = IVP4
+- LEAVE OUTBOUND RULES ALONE
+- then Click Create security group 
+- Go to instance then click launch Instance
+- name the instance
+- leave AMI alone
+- create key pair
+- leave everything else alone and scroll all the way down.
+- in " advance details " scroll all the way down to user data
+- go to github on theo's repo and raw copy script
+- paste the script into user details 
+- then launch instance, copy public DNS 
+- open a new web tab and type http://  then paste the copied public DNS from Instance
+- connect to the instance on the web
+
+*Steps to connect to the instance:
+- go to instance then click connect to instance, you can then type ping 8.8.8.8 in the command line after your connected to show you the connect signal
+
+*how to create a template from instance:
+ - go to instance click Action button and click image and template from drop down
+ - name the template
+ - leave everything the same
+ - scroll down to user data in advance details 
+ - this where you can make modifications to the script as needed.
+ - click create template
+ - you can then go to instance click on the down arrow next to launch instance and click launch instance from template 
+ - select the template you previously created and leave everything else the same and click Launch instance
+ - copy public DNS and open new web tab and type http:// the paste the copied public DNS to connect to new EC2 Instance that had been launched from the template created.
